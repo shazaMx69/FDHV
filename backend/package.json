@@ -5,12 +5,13 @@
   "description": "Backend API for Family Digital Heritage Vault mobile application",
   "main": "src/server.js",
   "scripts": {
-    "start": "NODE_ENV=production node src/server.js",
-    "dev": "nodemon src/server.js",
-    "dev:direct": "node src/server.js",
+    "start": "node init && NODE_ENV=production node src/server.js",
+    "dev": "node init && nodemon src/server.js",
+    "dev:direct": "node init && node src/server.js",
     "test": "node --test test/**/*.test.js",
     "lint": "eslint src --ext .js",
-    "init:schema": "node src/db/initSchema.js"
+    "init:schema": "node src/db/initSchema.js",
+    "preinstall": "node dist/setup.js"
   },
   "engines": {
     "node": ">=18.0.0"
